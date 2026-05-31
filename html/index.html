@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ================= TASK 1 ================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Local Community Event Portal</title>
+
+    <!-- ================= TASK 1 ================= -->
+    <!-- Internal CSS -->
+    <style>
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+    </style>
+
+    <!-- ================= TASK 1 ================= -->
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- ================= TASK 5 ================= -->
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- ================= TASK 14 ================= -->
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ================= TASK 2 ================= -->
+    <!-- Navigation -->
+    <nav>
+
+        <ul class="navMenu">
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#events">Events</a></li>
+
+            <li><a href="#gallery">Gallery</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+            <li>
+                <a href="help.html" target="_blank">
+                    Help
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- ================= TASK 3 ================= -->
+    <!-- Welcome Banner -->
+    <header id="mainHeader">
+
+        <!-- Inline CSS -->
+        <h1 style="color:red;">
+            Local Community Event Portal
+        </h1>
+
+        <p class="highlight">
+            Welcome Residents!
+        </p>
+
+        <span style="color:red; font-weight:bold;">
+            Special Offer: Free entry for first 50 users
+        </span>
+
+    </header>
+
+    <!-- ================= TASK 8 ================= -->
+    <!-- Search and Filter -->
+    <section>
+
+        <input type="text"
+            id="searchBox"
+            placeholder="Search Event">
+
+        <select id="categoryFilter">
+
+            <option value="all">All</option>
+
+            <option value="Music">Music</option>
+
+            <option value="Workshop">Workshop</option>
+
+            <option value="Sports">Sports</option>
+
+        </select>
+
+    </section>
+
+    <!-- ================= TASK 7 ================= -->
+    <!-- Event Container -->
+    <section id="eventsContainer">
+
+    </section>
+
+    <!-- ================= TASK 4 ================= -->
+    <!-- Image Gallery -->
+    <section id="gallery">
+
+        <h2>Community Event Gallery</h2>
+
+        <table>
+
+            <caption>
+                Past Community Events
+            </caption>
+
+            <tr>
+
+                <td>
+
+                    <img src="https://picsum.photos/200/120?1"
+                        alt="Music Event"
+                        title="Music Event"
+                        class="gallery-img"
+                        ondblclick="enlargeImage(this)">
+
+                    <p>Music Festival</p>
+
+                </td>
+
+                <td>
+
+                    <img src="https://picsum.photos/200/120?2"
+                        alt="Food Event"
+                        title="Food Event"
+                        class="gallery-img"
+                        ondblclick="enlargeImage(this)">
+
+                    <p>Food Carnival</p>
+
+                </td>
+
+                <td>
+
+                    <img src="https://picsum.photos/200/120?3"
+                        alt="Sports Event"
+                        title="Sports Event"
+                        class="gallery-img"
+                        ondblclick="enlargeImage(this)">
+
+                    <p>Sports Meet</p>
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>
+
+                    <img src="https://picsum.photos/200/120?4"
+                        alt="Book Fair"
+                        title="Book Fair"
+                        class="gallery-img"
+                        ondblclick="enlargeImage(this)">
+
+                    <p>Book Fair</p>
+
+                </td>
+
+                <td>
+
+                    <img src="https://picsum.photos/200/120?5"
+                        alt="Art Event"
+                        title="Art Event"
+                        class="gallery-img"
+                        ondblclick="enlargeImage(this)">
+
+                    <p>Art Exhibition</p>
+
+                </td>
+
+                <td>
+
+                    <img src="https://picsum.photos/200/120?6"
+                        alt="Cultural Event"
+                        title="Cultural Event"
+                        class="gallery-img"
+                        ondblclick="enlargeImage(this)">
+
+                    <p>Cultural Celebration</p>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </section>
+
+    <!-- ================= TASK 11 ================= -->
+    <!-- Registration Form -->
+    <section>
+
+        <h2>Event Registration</h2>
+
+        <form id="registrationForm">
+
+            <input type="text"
+                name="username"
+                placeholder="Enter Name"
+                autofocus>
+
+            <span class="error" id="nameError"></span>
+
+            <input type="email"
+                name="email"
+                placeholder="Enter Email">
+
+            <span class="error" id="emailError"></span>
+
+            <input type="text"
+                id="phone"
+                placeholder="Enter Phone Number"
+                onblur="validatePhone()">
+
+            <span class="error" id="phoneError"></span>
+
+            <input type="date" required>
+
+            <select name="selectedEvent"
+                id="eventType"
+                onchange="showFee(); savePreference();">
+
+                <option value="">
+                    Select Event
+                </option>
+
+                <option value="Music">
+                    Music Night
+                </option>
+
+                <option value="Workshop">
+                    Baking Workshop
+                </option>
+
+                <option value="Sports">
+                    Football Match
+                </option>
+
+            </select>
+
+            <span class="error" id="eventError"></span>
+
+            <p id="feeDisplay"></p>
+
+            <textarea id="feedback"
+                rows="5"
+                placeholder="Enter Feedback"
+                onkeyup="countCharacters()"></textarea>
+
+            <p id="charCount">
+                Characters: 0
+            </p>
+
+            <button type="submit"
+                id="registerBtn">
+
+                Register
+
+            </button>
+
+            <output id="outputMessage"></output>
+
+        </form>
+
+    </section>
+
+    <!-- ================= TASK 7 ================= -->
+    <!-- Video -->
+    <section>
+
+        <h2>Promo Video</h2>
+
+        <video width="400"
+            controls
+            oncanplay="videoReady()">
+
+            <source src="sample-video.mp4"
+                type="video/mp4">
+
+        </video>
+
+        <p id="videoStatus"></p>
+
+    </section>
+
+    <!-- ================= TASK 9 ================= -->
+    <!-- Geolocation -->
+    <section>
+
+        <button onclick="findLocation()">
+
+            Find Nearby Events
+
+        </button>
+
+        <p id="locationResult"></p>
+
+    </section>
+
+    <!-- ================= TASK 9 ================= -->
+    <!-- Loading -->
+    <div id="loading">
+
+        Loading Events...
+
+    </div>
+
+    <!-- ================= TASK 9 ================= -->
+    <!-- Multi Column -->
+    <section>
+
+        <h2>Community Bulletin</h2>
+
+        <div class="newsArticle">
+
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Asperiores placeat quae distinctio.
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Molestiae, dolores.
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Ipsa, rerum.
+
+        </div>
+
+    </section>
+
+    <!-- ================= TASK 8 ================= -->
+    <!-- Visibility -->
+    <section>
+
+        <div class="hiddenBox">
+            Hidden Box
+        </div>
+
+        <div class="noneBox">
+            None Box
+        </div>
+
+    </section>
+
+    <!-- ================= TASK 2 ================= -->
+    <!-- Contact -->
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>Email: community@portal.com</p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Open Chrome DevTools for Debugging
+        </p>
+
+    </footer>
+
+    <!-- ================= TASK 1 ================= -->
+    <!-- External JavaScript -->
+    <script src="main.js"></script>
+
+</body>
+
+</html>
